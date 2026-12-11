@@ -617,6 +617,8 @@ PRODUCT_VENDOR_PROPERTIES += \
     vendor.usb.use_gadget_hal=0
 
 # User-space Fastboot
+PRODUCT_PRODUCT_PROPERTIES += ro.fastbootd.available=false
+
 TARGET_DISABLE_FASTBOOTD := true
 
 # Utilities
