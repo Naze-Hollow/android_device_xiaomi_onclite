@@ -133,6 +133,11 @@ BOARD_RECOVERYIMAGE_PARTITION_SIZE := 67108864
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 24222088704
 BOARD_VENDORIMAGE_PARTITION_SIZE := 1073741824
 
+# No metadata partition on this device, but Android 16's aconfigd stores the
+# platform aconfig storage under /metadata/aconfig. Keep the /metadata mount
+# point in the root dir; init.target.rc backs it with a tmpfs at early-init.
+BOARD_USES_METADATA_PARTITION := true
+
 BOARD_ROOT_EXTRA_SYMLINKS := \
     /vendor/dsp:/dsp \
     /vendor/firmware_mnt:/firmware \

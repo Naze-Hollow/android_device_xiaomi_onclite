@@ -27,6 +27,17 @@
 #
 #
 on early-init
+    # This device has no metadata partition, but Android 16's aconfigd keeps
+    # the platform aconfig storage in /metadata/aconfig. Without a writable
+    # /metadata, AconfigFlags cannot load any aconfig package, feature-flagged
+    # permissions (e.g. android.permission.RANGING) are dropped while
+    # AppOpsManager still maps OP_RANGING to them, and system_server dies at
+    # boot with "Missing permission definition for permission
+    # android.permission.RANGING associated with app op 151". Back /metadata
+    # with a tmpfs, which aconfigd repopulates from /system/etc/aconfig on
+    # every boot.
+    mkdir /metadata 0771 root system
+    mount tmpfs tmpfs /metadata mode=0771,gid=1000
     write /proc/sys/kernel/sched_boost 1
     symlink /data/tombstones /tombstones
 
