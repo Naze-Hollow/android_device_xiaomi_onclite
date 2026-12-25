@@ -17,11 +17,11 @@ allow init firmware_file:file mounton;
 allow init sysfs:file setattr;
 allow init sysfs_batteryinfo:file setattr;
 
-allow init proc:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
+allow init proc:dir { search getattr open read };
 allow init proc:file { create open read write setattr getattr map ioctl relabelfrom };
 
 allow init adb_data_file:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
 allow init adb_data_file:file { create open read write setattr getattr map ioctl relabelfrom };
 
-allow init sysfs:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
+allow init sysfs:dir { search getattr open read };
 allow init sysfs:file { create open read write setattr getattr map ioctl relabelfrom };

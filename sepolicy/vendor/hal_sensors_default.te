@@ -5,28 +5,22 @@ allow hal_sensors_default mnt_vendor_file:file rw_file_perms;
 
 allow hal_sensors_default persist_file:dir { getattr search };
 
-get_prop(hal_sensors_default, default_prop)
-set_prop(hal_sensors_default, default_prop)
-
-get_prop(hal_sensors_default, vendor_default_prop)
-set_prop(hal_sensors_default, vendor_default_prop)
-
 allow hal_sensors_default iio_device:chr_file { open read write setattr getattr map ioctl relabelfrom };
 
-allow hal_sensors_default sysfs:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
+allow hal_sensors_default sysfs:dir { search getattr open read };
 allow hal_sensors_default sysfs:file { open read write setattr getattr map ioctl relabelfrom };
-allow hal_sensors_default sysfs:lnk_file { create read setattr getattr relabelfrom relabelto unlink };
+allow hal_sensors_default sysfs:lnk_file { read getattr open };
 
-allow hal_sensors_default sysfs_graphics:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
-allow hal_sensors_default sysfs_graphics:file { create open read write setattr getattr map ioctl relabelfrom };
-allow hal_sensors_default sysfs_graphics:lnk_file { create read setattr getattr relabelfrom relabelto unlink };
+allow hal_sensors_default sysfs_graphics:dir { search getattr open read };
+allow hal_sensors_default sysfs_graphics:file { open read write getattr map ioctl };
+allow hal_sensors_default sysfs_graphics:lnk_file { read getattr open };
 
 allow hal_sensors_default diag_device:file { create open read write setattr getattr map ioctl relabelfrom };
 
 # LEDS
-allow hal_sensors_default sysfs_leds:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
-allow hal_sensors_default sysfs_leds:file { create open read write setattr getattr map ioctl relabelfrom };
-allow hal_sensors_default sysfs_leds:lnk_file { create read setattr getattr relabelfrom relabelto unlink };
-allow hal_sensors_default sysfs_battery_supply:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
-allow hal_sensors_default sysfs_battery_supply:file { create open read write setattr getattr map ioctl relabelfrom };
-allow hal_sensors_default sysfs_battery_supply:lnk_file { create read setattr getattr relabelfrom relabelto unlink };
+allow hal_sensors_default sysfs_leds:dir { search getattr open read };
+allow hal_sensors_default sysfs_leds:file { open read write setattr getattr map ioctl relabelfrom };
+allow hal_sensors_default sysfs_leds:lnk_file { read getattr open };
+allow hal_sensors_default sysfs_battery_supply:dir { search getattr open read };
+allow hal_sensors_default sysfs_battery_supply:file { open read write setattr getattr map ioctl relabelfrom };
+allow hal_sensors_default sysfs_battery_supply:lnk_file { read getattr open };

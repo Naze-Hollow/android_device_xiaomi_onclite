@@ -1,9 +1,6 @@
 # fm_radio app needes  open read write on fm_radio_device
 allow system_app fm_radio_device:chr_file r_file_perms;
 
-# FM radio needs to set fm properties
-set_prop(system_app, vendor_fm_prop)
-
 binder_call(system_app, hal_power_default)
 binder_call(system_app, hal_audio_default)
 binder_call(system_app, hal_health_default)
@@ -11,38 +8,7 @@ binder_call(system_app, hal_lineage_health_default)
 binder_call(system_app, hal_wifi_default)
 binder_call(system_app, hal_wifi_supplicant_default)
 binder_call(system_app, hal_wifi_hostapd_default)
-binder_call(system_app, netd)
 binder_call(system_app, wificond)
 
-allow system_app privapp_data_file:dir search;
-allow system_app sysfs:file { write open getattr };
 allow system_app sysfs_rtc:dir search;
 allow system_app sysfs_rtc:file { open read getattr };
-
-# Health HAL
-allow system_app sysfs_battery_supply:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
-allow system_app sysfs_battery_supply:file { create open read write setattr getattr map ioctl relabelfrom };
-allow system_app sysfs_battery_supply:lnk_file { create read setattr getattr relabelfrom relabelto unlink };
-
-# LEDS
-allow system_app sysfs_leds:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
-allow system_app sysfs_leds:file { create open read write setattr getattr map ioctl relabelfrom };
-allow system_app sysfs_leds:lnk_file { create read setattr getattr relabelfrom relabelto unlink };
-allow system_app sysfs_graphics:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
-allow system_app sysfs_graphics:file { create open read write setattr getattr map ioctl relabelfrom };
-allow system_app sysfs_graphics:lnk_file { create read setattr getattr relabelfrom relabelto unlink };
-
-get_prop(system_app, vendor_deviceid_prop)
-set_prop(system_app, vendor_deviceid_prop)
-
-get_prop(system_app, camera_prop)
-set_prop(system_app, camera_prop)
-
-get_prop(system_app, vendor_camera_prop)
-set_prop(system_app, vendor_camera_prop)
-
-get_prop(system_app, default_prop)
-set_prop(system_app, default_prop)
-
-get_prop(system_app, vendor_default_prop)
-set_prop(system_app, vendor_default_prop)

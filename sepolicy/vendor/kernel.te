@@ -1,4 +1,1 @@
-allow kernel self:capability { setuid setgid kill sys_admin sys_nice dac_override dac_read_search sys_resource chown audit_control fowner fsetid };
 allow kernel self:socket { read create bind write };
-allow kernel mnt_vendor_file:dir search;
-allow kernel mnt_vendor_file:file { read open getattr };

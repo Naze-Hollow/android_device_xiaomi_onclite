@@ -6,7 +6,6 @@ type_transition hal_fingerprint_default vendor_data_file:{ dir file } vendor_fin
 add_service(hal_fingerprint_default, goodix_fingerprint_vndservice);
 binder_use(hal_fingerprint_default);
 binder_call(hal_fingerprint_default, hal_perf_default);
-binder_call(hal_fingerprint_default, goodix_fingerprint_vndservice);
 binder_call(hal_fingerprint_default, keystore)
 r_dir_file(hal_fingerprint_default, firmware_file);
 set_prop(hal_fingerprint_default, vendor_fp_prop)
@@ -28,7 +27,6 @@ allow hal_fingerprint_default input_device:dir { create search getattr open read
 allow hal_fingerprint_default input_device:file { create open read write setattr getattr map ioctl relabelfrom };
 
 allow hal_fingerprint_default {
-    device
     fingerprint_device
     tee_device
     vndbinder_device
@@ -47,7 +45,7 @@ allow hal_fingerprint_default {
     input_device
 }:chr_file { getattr setattr ioctl };
 
-allow hal_fingerprint_default fingerprint_sysfs:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
+allow hal_fingerprint_default fingerprint_sysfs:dir { search getattr open read };
 allow hal_fingerprint_default fingerprint_sysfs:file { create open read write setattr getattr map ioctl relabelfrom };
 
 allow hal_fingerprint_default property_socket:sock_file write;
@@ -62,7 +60,7 @@ allow hal_fingerprint_default self:netlink_generic_socket { read create bind wri
 allow hal_fingerprint_default self:socket { read create bind write };
 
 allow hal_fingerprint_default system_data_file:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
-allow hal_fingerprint_default system_data_file:file { create open read write setattr getattr map ioctl relabelfrom };
+allow hal_fingerprint_default system_data_file:file { open read getattr map ioctl };
 
 allow hal_fingerprint_default hal_perf_hwservice:hwservice_manager find;
 
@@ -83,26 +81,16 @@ allow hal_fingerprint_default rootfs:dir { open read search getattr };
 
 use_keystore(hal_fingerprint_default)
 allow hal_fingerprint_default keystore:keystore_key { add_auth };
-get_prop(hal_fingerprint_default, boot_status_prop)
-set_prop(hal_fingerprint_default, boot_status_prop)
 
-allow hal_fingerprint_default proc:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
+allow hal_fingerprint_default proc:dir { search getattr open read };
 allow hal_fingerprint_default proc:file { create open read write setattr getattr map ioctl relabelfrom };
 
 allow hal_fingerprint_default media_rw_data_file:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
 allow hal_fingerprint_default media_rw_data_file:file { create open read write setattr getattr map ioctl relabelfrom };
 
-allow hal_fingerprint_default sysfs:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
+allow hal_fingerprint_default sysfs:dir { search getattr open read };
 allow hal_fingerprint_default sysfs:file { create open read write setattr getattr map ioctl relabelfrom };
 allow hal_fingerprint_default sysfs:lnk_file { create read setattr getattr relabelfrom relabelto unlink };
 
 allow hal_fingerprint_default device:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
 allow hal_fingerprint_default device:file { create open read write setattr getattr map ioctl relabelfrom };
-
-get_prop(hal_fingerprint_default, default_prop)
-set_prop(hal_fingerprint_default, default_prop)
-
-get_prop(hal_fingerprint_default, vendor_default_prop)
-set_prop(hal_fingerprint_default, vendor_default_prop)
-
-allow hal_fingerprint_default self:capability { setuid setgid kill sys_admin sys_nice dac_override dac_read_search sys_resource chown audit_control fowner fsetid };

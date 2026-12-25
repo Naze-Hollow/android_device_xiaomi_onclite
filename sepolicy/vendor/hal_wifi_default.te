@@ -3,24 +3,21 @@ allow hal_wifi_default proc_net:file rw_file_perms;
 
 allow hal_wifi_default rootfs:dir { open read search getattr };
 
-allow hal_wifi_default device:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
-allow hal_wifi_default device:file { create open read write setattr getattr map ioctl relabelfrom };
+allow hal_wifi_default device:dir { search getattr open read };
+allow hal_wifi_default device:file { open read write getattr map ioctl };
 
-allow hal_wifi_default proc:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
+allow hal_wifi_default proc:dir { search getattr open read };
 allow hal_wifi_default proc:file { create open read write setattr getattr map ioctl relabelfrom };
 
-allow hal_wifi_default sysfs:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
-allow hal_wifi_default sysfs:file { create open read write setattr getattr map ioctl relabelfrom };
-allow hal_wifi_default sysfs:lnk_file { create read setattr getattr relabelfrom relabelto unlink };
+allow hal_wifi_default sysfs:dir { search getattr open read };
+allow hal_wifi_default sysfs:file { open read write getattr map ioctl };
+allow hal_wifi_default sysfs:lnk_file { read getattr open };
 
 allow hal_wifi_default mnt_vendor_file:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
 allow hal_wifi_default mnt_vendor_file:file { create open read write setattr getattr map ioctl relabelfrom };
 
 allow hal_wifi_default vendor_tombstone_data_file:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
 allow hal_wifi_default vendor_tombstone_data_file:file { create open read write setattr getattr map ioctl relabelfrom };
-
-allow hal_wifi_default wifi_data_file:dir { create search getattr open read setattr ioctl write add_name remove_name rmdir relabelfrom };
-allow hal_wifi_default wifi_data_file:file { create open read write setattr getattr map ioctl relabelfrom };
 
 get_prop(hal_wifi_default, persist_vendor_debug_wifi_prop)
 set_prop(hal_wifi_default, persist_vendor_debug_wifi_prop)
@@ -30,9 +27,3 @@ set_prop(hal_wifi_default, vendor_wifi_config)
 
 allow hal_wifi_default firmware_file:dir search;
 r_dir_file(hal_wifi_default, firmware_file)
-
-get_prop(hal_wifi_default, default_prop)
-set_prop(hal_wifi_default, default_prop)
-
-get_prop(hal_wifi_default, vendor_default_prop)
-set_prop(hal_wifi_default, vendor_default_prop)

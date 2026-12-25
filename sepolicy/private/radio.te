@@ -1,8 +1,8 @@
 allow radio system_app_data_file:dir r_dir_perms;
 allow radio system_app_data_file:file r_file_perms;
 
-get_prop(radio, default_prop)
-set_prop(radio, default_prop)
-
-get_prop(radio, vendor_default_prop)
-set_prop(radio, vendor_default_prop)
+# Do not grant radio (a coredomain) access to default_prop,
+# vendor_default_prop, or other untyped/vendor properties here: Android's
+# property neverallows forbid coredomain from reading or setting them, and
+# the platform radio policy already grants the typed radio properties. Vendor
+# side properties must be handled by the vendor RIL/HAL instead.

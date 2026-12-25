@@ -3,8 +3,6 @@ allow radio { cameraserver_service mediaextractor_service mediaserver_service me
 allow radio self:socket create_socket_perms;
 allowxperm radio self:socket ioctl msm_sock_ipc_ioctls;
 
-allow radio rild:unix_stream_socket connectto;
-
 binder_call(radio, cnd)
 binder_call(radio, gpuservice)
 binder_call(radio, hal_imsrtp)
@@ -13,6 +11,3 @@ get_prop(radio, vendor_qcom_ims_prop)
 
 allow radio hal_cacert_hwservice:hwservice_manager find;
 allow radio hal_datafactory_hwservice:hwservice_manager find;
-
-get_prop(radio, vendor_deviceid_prop)
-set_prop(radio, vendor_deviceid_prop)
