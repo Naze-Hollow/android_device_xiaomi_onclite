@@ -2,3 +2,11 @@ typeattribute qti_init_shell data_between_core_and_vendor_violators;
 
 allow qti_init_shell proc_boot_reason:file { open read };
 allow qti_init_shell bluetooth_data_file:file r_file_perms;
+
+# vendor.onclite-tune (rootdir/bin/init.onclite.tune.sh) runs as qti_init_shell
+# and tunes ZRAM/VM/input boost according to the installed RAM size.
+allow qti_init_shell proc_page_cluster:file rw_file_perms;
+allow qti_init_shell proc_dirty:file rw_file_perms;
+allow qti_init_shell proc_dirty_ratio:file rw_file_perms;
+allow qti_init_shell kmsg_device:chr_file w_file_perms;
+allow qti_init_shell sysfs_zram:file rw_file_perms;

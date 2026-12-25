@@ -563,7 +563,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     init.qcom.post_boot.sh \
     init.qcom.sensors.sh \
-    init.qcom.sh
+    init.qcom.sh \
+    init.onclite.tune.sh
 
 # RIL
 PRODUCT_COPY_FILES += \

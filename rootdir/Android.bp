@@ -63,3 +63,9 @@ sh_binary {
     src: "bin/init.qcom.sh",
     vendor: true,
 }
+
+sh_binary {
+    name: "init.onclite.tune.sh",
+    src: "bin/init.onclite.tune.sh",
+    vendor: true,
+}

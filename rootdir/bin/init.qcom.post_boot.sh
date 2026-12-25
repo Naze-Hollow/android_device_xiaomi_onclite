@@ -731,9 +731,15 @@ else
     fi
 
     # Memory optimization
-    # RAM Plus Tweaking
-    mkswap /dev/block/zram0
-    swapon /dev/block/zram0
+    # ZRAM is normally already set up and enabled by vendor.onclite-tune
+    # (init.onclite.tune.sh) at late-fs, sized from the installed RAM.
+    # Only fall back to a default ZRAM setup if it is not active.
+    if ! grep -q '/dev/block/zram0' /proc/swaps 2>/dev/null; then
+        echo lz4 > /sys/block/zram0/comp_algorithm
+        echo $((1536 * 1024 * 1024)) > /sys/block/zram0/disksize
+        mkswap /dev/block/zram0
+        swapon /dev/block/zram0 -p 32758
+    fi
 
     # Enable function
     configure_read_ahead_kb_values
